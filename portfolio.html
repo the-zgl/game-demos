@@ -1,0 +1,472 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>游戏文案作品集</title>
+<style>
+  @page { size: A4; margin: 0; }
+  :root{
+    --paper:#faf8f4; --ink:#1c1b19; --sub:#5f5c56; --line:#ddd6c9;
+    --accent:#8a5a2b; --accent2:#b07a45; --soft:#f1ece1;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0;background:#e9e5dc;color:var(--ink)}
+  body{
+    font-family:"PingFang SC","Microsoft YaHei","Hiragino Sans GB",-apple-system,sans-serif;
+    line-height:1.85;font-size:14px;-webkit-font-smoothing:antialiased;
+  }
+  .sheet{
+    width:210mm;min-height:297mm;margin:0 auto 10mm;background:var(--paper);
+    padding:16mm 17mm;position:relative;box-shadow:0 1px 12px rgba(0,0,0,.12);
+    page-break-after:always;break-after:page;
+  }
+  .sheet:last-child{page-break-after:auto}
+  h1,h2,h3{font-family:"Songti SC","SimSun",serif;font-weight:700;margin:0}
+  .kicker{font-size:10.5px;letter-spacing:3px;color:var(--accent);text-transform:uppercase}
+  .rule{height:1px;background:var(--line);margin:10px 0 18px}
+  p{margin:0 0 10px}
+  .lead{font-size:15px;color:#2b2a27}
+  .small{font-size:12px;color:var(--sub);line-height:1.7}
+  .muted{color:var(--sub)}
+
+  /* 封面 */
+  .cover{display:flex;flex-direction:column;justify-content:space-between;height:auto;min-height:258mm}
+  .cover .top{display:flex;justify-content:space-between;align-items:flex-start}
+  .cover h1{font-size:52px;line-height:1.25;letter-spacing:6px;margin:26mm 0 6mm}
+  .cover .sub{font-size:16px;letter-spacing:1px;color:#3d3a35;max-width:120mm}
+  .cover .meta{display:flex;gap:28px;flex-wrap:wrap;border-top:1px solid var(--line);padding-top:14px;font-size:12.5px;color:var(--sub)}
+  .cover .meta b{color:var(--ink);font-weight:600}
+
+  /* 章节头 */
+  .sec-head{display:flex;align-items:baseline;gap:14px;margin-bottom:4px}
+  .sec-no{font-family:"Songti SC",serif;font-size:34px;color:var(--accent2);line-height:1}
+  .sec-title{font-size:24px;letter-spacing:1px}
+  .sec-en{font-size:11px;letter-spacing:3px;color:var(--sub);text-transform:uppercase;margin-top:2px}
+
+  /* 表格 */
+  table{width:100%;border-collapse:collapse;font-size:12.5px;margin:8px 0 14px}
+  th,td{text-align:left;vertical-align:top;padding:7px 8px;border-bottom:1px solid var(--line)}
+  th{font-weight:600;color:var(--sub);font-size:11.5px;letter-spacing:1px;border-bottom:1px solid #cfc6b5}
+  td.n{white-space:nowrap;color:var(--sub)}
+
+  /* 引文 */
+  .quote{border-left:3px solid var(--accent2);padding:2px 0 2px 14px;margin:10px 0 14px;color:#2f2d29}
+  .quote .who{font-size:12px;color:var(--accent);letter-spacing:1px;margin-bottom:2px}
+  .quote p{margin:0 0 6px}
+
+  /* 卡片 */
+  .grid2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+  .card{border:1px solid var(--line);border-radius:8px;padding:12px 14px;background:#fffdf9}
+  .card h4{margin:0 0 4px;font-size:13.5px;font-family:"Songti SC",serif}
+  .card p{margin:0;font-size:12px;color:#46433e;line-height:1.75}
+
+  .stat{display:flex;gap:0;border-top:1px solid var(--line);border-bottom:1px solid var(--line);margin:12px 0 16px}
+  .stat div{flex:1;padding:10px 6px;text-align:center;border-right:1px solid var(--line)}
+  .stat div:last-child{border-right:0}
+  .stat b{display:block;font-family:"Songti SC",serif;font-size:22px;color:var(--accent)}
+  .stat span{font-size:11px;color:var(--sub);letter-spacing:1px}
+
+  figure{margin:12px 0 6px}
+  figure img{width:100%;display:block;border:1px solid var(--line);border-radius:6px}
+  figcaption{font-size:11px;color:var(--sub);margin-top:5px;letter-spacing:.5px}
+  .gallery{display:grid;grid-template-columns:1fr 1fr;gap:12px 16px}
+  .gallery figure{margin:0}
+  .gallery img{width:100%;height:96mm;object-fit:cover;object-position:top;display:block;border:1px solid var(--line);border-radius:6px}
+  .gallery figcaption{font-size:10.5px;color:var(--sub);margin-top:6px;line-height:1.7}
+
+  .flow{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:10px 0 14px;font-size:12px}
+  .flow span{padding:5px 10px;border:1px solid #cfc6b5;border-radius:999px;background:#fffdf9}
+  .flow i{color:var(--accent2);font-style:normal}
+
+  ul{margin:6px 0 12px;padding-left:18px}
+  li{margin-bottom:5px}
+  .tagrow{display:flex;gap:6px;flex-wrap:wrap;margin:8px 0 12px}
+  .tag{font-size:10.5px;letter-spacing:1px;color:var(--accent);border:1px solid rgba(138,90,43,.35);border-radius:999px;padding:1px 9px}
+  .pgnum{position:absolute;right:17mm;bottom:9mm;font-size:10.5px;color:#a89f8f;letter-spacing:2px}
+  .footer-line{position:absolute;left:17mm;right:17mm;bottom:15mm;border-top:1px solid var(--line)}
+
+  @media print{
+    html,body{background:#fff}
+    .sheet{box-shadow:none;margin:0;width:auto;min-height:0;padding:16mm 17mm}
+    .pgnum{position:fixed;right:17mm;bottom:9mm}
+  }
+  @media screen and (max-width:780px){
+    .sheet{width:auto;min-height:0;padding:22px 18px;margin:0 0 12px}
+    .cover{height:auto;gap:36px}
+    .cover h1{font-size:34px;letter-spacing:3px;margin:18mm 0 5mm}
+    .grid2{grid-template-columns:1fr}
+  }
+</style>
+</head>
+<body>
+
+<!-- 01 封面 -->
+<section class="sheet">
+  <div class="cover">
+    <div class="top">
+      <div class="kicker">Game Narrative Portfolio</div>
+      <div class="small">2026.12</div>
+    </div>
+    <div>
+      <h1>游戏文案<br>作品集</h1>
+      <p class="sub">四款可以玩到底的小游戏：一位盲人证人、五个便利店常客、三块舞台上的星轨，<br>和一间收容所里十件还没被收容的东西。</p>
+      <div class="tagrow">
+        <span class="tag">世界观与设定</span>
+        <span class="tag">人物口吻</span>
+        <span class="tag">系统与物件文案</span>
+        <span class="tag">分支叙事</span>
+        <span class="tag">多结局</span>
+      </div>
+    </div>
+    <div class="meta">
+      <div><b>个人项目</b><br>方向：游戏文案 / 叙事策划</div>
+      <div><b>4</b> 个可玩 Demo<br><b>1.4 万</b> 字<br><b>11</b> 种结局</div>
+      <div>独立完成叙事设计与前端实现<br>单文件、离线、可直接玩</div>
+    </div>
+  </div>
+  <div class="pgnum">01</div>
+</section>
+
+<!-- 02 速览 -->
+<section class="sheet">
+  <div class="sec-head"><div class="sec-no">00</div>
+    <div><div class="sec-title">一页看完</div><div class="sec-en">Overview</div></div>
+  </div>
+  <div class="rule"></div>
+
+  <p class="lead">我做的是小体量、但结构完整的东西：把世界观压进一条物件描述，把人物压进一句口头禅，把结局交给玩家的选择，而不是旁白。</p>
+
+  <table>
+    <tr><th>作品</th><th>类型</th><th>我负责</th><th class="n">规模</th></tr>
+    <tr><td><b>第七个证人</b></td><td>雨夜法庭推理</td><td>剧本、分支结构、结局、文案表</td><td class="n">5,800 字 · 4 结局</td></tr>
+    <tr><td><b>打烊之前</b></td><td>日常叙事 + 三消</td><td>世界观、五人设定、七夜剧本、结局分配</td><td class="n">4,600 字 · 7 结局</td></tr>
+    <tr><td><b>长夜收容所</b></td><td>放置 / 收容</td><td>收容物档案体例、夜巡关卡文案、界面</td><td class="n">2,700 字 · 10 件</td></tr>
+    <tr><td><b>星芒节拍</b></td><td>四轨节奏</td><td>角色口吻、教学文案、成就命名、结算评语</td><td class="n">900 字 · 3 曲目</td></tr>
+  </table>
+
+  <div class="grid2" style="margin-top:6px">
+    <div class="card"><h4>人物口吻</h4><p>五个人在同一间店里说话，读者能不看名字就分清是谁。靠的不是口癖堆叠，是各自的“关注点”：有人只关心时间，有人只关心数字，有人只关心角度。</p></div>
+    <div class="card"><h4>系统与物件</h4><p>物件描述不写参数，写它会被谁买走、会怎么被用掉。收容物的档案不写形容词，写两条必须执行的守则。</p></div>
+    <div class="card"><h4>分支与结局</h4><p>结局由“你手上有什么”决定，不由最后那一次选择决定。证人是证据完整度，打烊之前是交情分布。</p></div>
+    <div class="card"><h4>可编辑化</h4><p>四个游戏的全部显示文本导出成对照表，每条带原文与位置；改完一键写回游戏，避免文档和成品出现两套话。</p></div>
+  </div>
+
+  <p class="small" style="margin-top:14px">下面四章，每章一件作品：先说它要解决什么问题，再给原文，最后说明为什么这么写。</p>
+
+  <h3 style="font-size:15px;margin:20px 0 6px">为什么是这四款</h3>
+  <ul class="small" style="margin-top:4px">
+    <li><b>四种文案能力，四个容器</b>：推理考结构，日常考群像，节奏考口吻，收容考规则体。放在一起，能看出同一个人在四种约束下的写法。</li>
+    <li><b>都能在 10–25 分钟内走完</b>：不用装环境、不用注册，点开就玩，评审的时间成本最低。</li>
+    <li><b>单文件、无外部依赖</b>：把 HTML 下载下来双击就能跑，断网也不影响。</li>
+  </ul>
+  <div class="pgnum">02</div>
+</section>
+
+<!-- 03 证人 A -->
+<section class="sheet">
+  <div class="sec-head"><div class="sec-no">01</div>
+    <div><div class="sec-title">第七个证人</div><div class="sec-en">The Seventh Witness · 推理 / 强结构</div></div>
+  </div>
+  <div class="rule"></div>
+
+  <p class="lead">六个人都指认了他，第七个人说，那天晚上他根本不在场。而这个人是盲人。</p>
+
+  <p>要解决的问题：推理游戏的说服力通常来自“看得见的证据”。这一作的题目是——<b>只靠听觉，能不能推翻六份证词？</b>如果答案是能，那么玩家必须先相信这个人的耳朵。</p>
+
+  <h3 style="font-size:15px;margin:14px 0 6px">节选一 · 用可验证的细节建立可信度</h3>
+  <div class="quote">
+    <div class="who">旁白</div>
+    <p>市局旧楼三层。雨淅淅沥沥地从窗缝里进来，走廊尽头的灯已经坏了一盏，在那一闪，一闪。</p>
+    <p>沈砚的皮鞋踩在水磨石地面上，一声，一声。</p>
+    <p>陈默坐在长椅上，手里握着一支录音笔，拇指正压在录音键上。</p>
+  </div>
+  <div class="quote">
+    <div class="who">陈默</div>
+    <p>你走过来的这三十七步，有八步是滑的。地板已经进了雨水了吗？</p>
+  </div>
+  <div class="quote">
+    <div class="who">沈砚</div>
+    <p>……这您也听得出来？</p>
+  </div>
+  <div class="quote">
+    <div class="who">陈默</div>
+    <p>没什么，这些事我早已习以为常，总是会不自觉地发现。</p>
+  </div>
+
+  <p class="small">三句之内给出一个可以回头验证的数字：三十七步、八步打滑。这个数字后来变成第一条线索，也变成玩家信任他的理由。先给证据，再给结论，读者才愿意跟着一个盲人走进法庭。</p>
+
+  <h3 style="font-size:15px;margin:16px 0 6px">结构</h3>
+  <div class="flow">
+    <span>市局旧楼 · 取证</span><i>→</i><span>法庭 · 六份证词</span><i>→</i><span>看守所 / 事务所 · 交叉</span><i>→</i><span>结案</span>
+  </div>
+  <p class="small">三章、六条线索、四次关键选择。线索不是收集品：每一条都对应一个“能不能推翻某份证词”的具体用途，拿不到就真的推不动。</p>
+  <div class="pgnum">03</div>
+</section>
+
+<!-- 04 证人 B -->
+<section class="sheet">
+  <h3 style="font-size:17px;margin:0 0 4px">结局不由最后一次选择决定</h3>
+  <p class="small">四个结局对应四种“证据完整度”，而不是四个对话选项。玩家在第二章、第三章漏掉的东西，会在结局处一次性结算。</p>
+
+  <table>
+    <tr><th>结局</th><th>你手上有什么</th><th>它想说的是</th></tr>
+    <tr><td><b>停业</b></td><td>只有一段雨声和一个人的判断</td><td>六份整齐的证词，压过了一个盲人的耳朵</td></tr>
+    <tr><td><b>倒闭</b></td><td>录音有了，作案时间没有</td><td>听清的可能，还需要看见的可能</td></tr>
+    <tr><td><b>第七</b></td><td>证据齐全，但你选择闭嘴</td><td>你成了第七个证人</td></tr>
+    <tr><td><b>雨停</b></td><td>听觉、旧伤、资金、鞋印全部闭合</td><td>真相不是被喊出来的，是被拼出来的</td></tr>
+  </table>
+
+  <div class="quote">
+    <div class="who">结局三 · 第七</div>
+    <p>我把录音锁进抽屉最底层。法庭上，我没有开口。我告诉自己，这是为了保住陈默、保住案子；可只有我知道，这其实是藏着对执照、对败诉、对害怕和九年前的他们一样遭受不幸的畏惧。</p>
+    <p>……我意识到，我已经成为了，第七个证人。</p>
+  </div>
+
+  <div class="quote">
+    <div class="who">隐藏结局 · 雨停</div>
+    <p>咳嗽后的打嗝，打嗝后的咳嗽，一句压低的警告；不同的方向与声音、不明的经济往来、一出一进的鞋印、和后来河道里捞出的凶器，最终成为还原真相、平冤昭雪的铁证。</p>
+    <p>后来散庭的时候，雨停了，是一个久违的大晴天；走廊尽头那盏坏灯，也被人换成了新的。</p>
+  </div>
+
+  <h3 style="font-size:15px;margin:16px 0 6px">为什么把标题留给坏结局</h3>
+  <p>《第七个证人》这个标题，最容易的做法是“主角是第七个证人，他揭露了真相”。我把它留给了最不体面的那个结局：沉默的人，才是第七个证人。标题回收的那一刻，玩家会不太舒服——这是这个作品唯一想达到的效果。</p>
+
+  <h3 style="font-size:15px;margin:16px 0 6px">删掉的一版</h3>
+  <p class="small">初版的隐藏结局里，沈砚在庭上站起来，把推理整段说了出来，法官改判。写完之后删了：一个人在法庭上“说得好”，证明不了另一个人“听得见”。现在的版本改成一串物证按顺序合上——咳嗽与打嗝的次序、一出一进的鞋印、河道里的凶器——最后才是那句“雨停了”。<b>结论交给读者自己得出，比让角色宣布，更有力。</b></p>
+  <div class="pgnum">04</div>
+</section>
+
+<!-- 05 打烊 A -->
+<section class="sheet">
+  <div class="sec-head"><div class="sec-no">02</div>
+    <div><div class="sec-title">打烊之前</div><div class="sec-en">Before Closing · 日常 / 群像</div></div>
+  </div>
+  <div class="rule"></div>
+
+  <p class="lead">七个夜班，五个常客，一间 12 点前打烊的店。你是新来的晚班店员，全程不需要说什么话。</p>
+
+  <p>要解决的问题：日常题材最容易写成“谁都很温柔”。所以五个人必须各有各的<b>注意力</b>——他们看到的世界不一样，说出来的话才会不一样。</p>
+
+  <table>
+    <tr><th>角色</th><th>身份</th><th>他/她只在意什么</th><th>口头禅</th></tr>
+    <tr><td><b>陆驰</b></td><td>夜归摩托车手</td><td>时间与路权，精确到分钟</td><td>剩下的时间，肯定来得及。</td></tr>
+    <tr><td><b>沈知微</b></td><td>社区诊所值班医师</td><td>数字、方位、保质期</td><td>好的好的，我都了解了。</td></tr>
+    <tr><td><b>周敬山</b></td><td>退休教师</td><td>端正：歪的货架、错的价签</td><td>来，小同志，搭把手。</td></tr>
+    <tr><td><b>苏砚</b></td><td>自由画师</td><td>角度与构图，怕黑不承认</td><td>嗯…这个角度好。</td></tr>
+    <tr><td><b>宫下奈奈</b></td><td>来华交换生</td><td>字面意思，和“记下来”这件事</td><td>坏惹坏惹，这下好惹。</td></tr>
+  </table>
+
+  <h3 style="font-size:15px;margin:14px 0 6px">口吻样本：同一类意思，五种说法</h3>
+  <div class="quote"><div class="who">陆驰</div><p>啧，我的车从不挡路，也不要挡我的路。</p></div>
+  <div class="quote"><div class="who">沈知微</div><p>真的是那个数吗？要不…你再算算？</p></div>
+  <div class="quote"><div class="who">周敬山</div><p>这个，我要再批一遍。</p></div>
+  <div class="quote"><div class="who">苏砚</div><p>就是这样！让我再来一张！</p></div>
+  <div class="quote"><div class="who">宫下奈奈</div><p>泥嚎！很高兴见到你！</p></div>
+
+  <p class="small">陆驰用短句下判断；沈知微把话说成核对；周敬山用“批”这个职业动词；苏砚的话永远围着“再来一张”；奈奈的错音不是可爱，是她真的按拼音在读。口癖要能反推出这个人怎么生活，否则只是噪音。</p>
+  <div class="pgnum">05</div>
+</section>
+
+<!-- 06 打烊 B -->
+<section class="sheet">
+  <h3 style="font-size:17px;margin:0 0 4px">七种结局：把“关系”变成可计算的量</h3>
+  <p class="small">每夜一次三选一，给出 0.05 步长的交情增量。第七夜打烊时只看三个数：最高分、第二高分、两者的差。</p>
+  <div class="flow">
+    <span>最高分 &lt; 2</span><i>→</i><span>晚班继续</span><i>｜</i>
+    <span>两人 ≥ 2 且差 &lt; 0.35</span><i>→</i><span>关灯</span><i>｜</i>
+    <span>否则</span><i>→</i><span>交情最高者的个人结局</span>
+  </div>
+  <p class="small">规则写死，人名不动。这样调整数值不会破坏任何一段已写好的台词，反过来也逼着台词去贴合数值：一个人交情到 2 分的时候，他说的话必须配得上那两分。</p>
+
+  <div class="quote">
+    <div class="who">尾声 · 一 · 三分钟（陆驰）</div>
+    <p>打烊后，收银台上多了一张便签：便利店，巷口处，还带着一个歪得很厉害的五角星。便签背面写着你的楼层。你不知道他什么时候问到的。</p>
+    <p>「明天这天，」他说，「我提前三分钟到。」</p>
+    <p>你问是想送什么吗。他说还没想好。那晚，602-1 的灯到凌晨三点才灭。门留着一条缝。</p>
+  </div>
+
+  <div class="quote">
+    <div class="who">尾声 · 六 · 关灯（全员）</div>
+    <p>周敬山把箱子码好，沈知微核了对价签，苏砚把「营业中」的牌子擦了一遍，陆驰记下打烊这一刻，奈奈检查了电闸。蜡烛、马灯、手电、手机屏幕，四道亮光一齐灭掉。</p>
+    <p>「再见在明天。」奈奈说。至少意思上是对的。</p>
+  </div>
+
+  <h3 style="font-size:15px;margin:14px 0 6px">物件志：让商品替人说话</h3>
+  <table>
+    <tr><th>上架</th><th>商品</th><th>它其实在写谁</th></tr>
+    <tr><td class="n">第 1 夜</td><td>🍜 红烧牛肉面</td><td>夜班的第一顿饭，和“这里还开着”这件事</td></tr>
+    <tr><td class="n">第 3 夜</td><td>🧣 护腰垫</td><td>周敬山的腰；他不说自己疼，只说货架歪了</td></tr>
+    <tr><td class="n">第 6 夜</td><td>🕯️ 生日蜡烛「2」</td><td>停电那夜，能认出蜡烛的人；数字“2”是留给谁的位置</td></tr>
+  </table>
+  <div class="pgnum">06</div>
+</section>
+
+<!-- 07 星芒 -->
+<section class="sheet">
+  <div class="sec-head"><div class="sec-no">03</div>
+    <div><div class="sec-title">星芒节拍</div><div class="sec-en">Starbeat · 轻叙事 / 角色口吻</div></div>
+  </div>
+  <div class="rule"></div>
+
+  <p class="lead">四轨下落式节奏游戏。三条轨道对应三位角色，教学、失败、通关都由她们来说。</p>
+
+  <p>要解决的问题：节奏游戏的教学最容易变成说明书。这三个人必须各有分工——一个负责让你想玩，一个负责让你懂规则，一个负责让你怕输。</p>
+
+  <table>
+    <tr><th>角色</th><th>功能</th><th>说话方式</th></tr>
+    <tr><td><b>绯野星歌</b></td><td>拉你上台</td><td>短句、语气词多、句尾常带“——”</td></tr>
+    <tr><td><b>白泽汐音</b></td><td>讲清规则</td><td>停顿多、省略号多、把话说一半</td></tr>
+    <tr><td><b>枣宫蜜梨</b></td><td>加压与起哄</td><td>用“请客”“三下”这种可量化的赌注</td></tr>
+  </table>
+
+  <div class="quote"><div class="who">绯野星歌</div><p>呀，音符顺着星轨滑下来啦！等它和光环重合的瞬间，要不要试试点一下？——</p></div>
+  <div class="quote"><div class="who">白泽汐音</div><p>在碰到光环的那一刻…按下去…</p></div>
+  <div class="quote"><div class="who">枣宫蜜梨</div><p>这次只要三下。如果有掉拍的人…今晚要请客!</p></div>
+  <div class="quote"><div class="who">绯野星歌</div><p>雾到 100% 的话可就唱不下去了…不过，摔几次的话就会了吧。</p></div>
+
+  <p class="small">同一条规则（三条轨道、判定三档、雾量上限），三个人各说一遍，谁都没有念说明书。玩家记住的是“蜜梨要请客”，而不是“life 值归零”。</p>
+
+  <h3 style="font-size:15px;margin:16px 0 6px">成就命名：写那一刻，不写条件</h3>
+  <table>
+    <tr><th>成就</th><th>文案</th></tr>
+    <tr><td><b>第一次谢幕</b></td><td>谢幕后能听见有人喊再来一首。那一刻，简直比拿第一还开心。</td></tr>
+    <tr><td><b>两耳皆乐</b></td><td>你听完了第二首歌。她没说什么，只是在第二天，随身听换了电池。</td></tr>
+    <tr><td><b>戴好你的耳坠</b></td><td>零走音完美通关。星歌带着那枚静默碎片，一起演奏在舞台上。</td></tr>
+  </table>
+  <p class="small">成就描述不写“完成 XX 条件”，写一个人在那之后做了什么小动作。玩家已经知道条件了，他想要的是被承认。</p>
+  <div class="pgnum">07</div>
+</section>
+
+<!-- 08 长夜 -->
+<section class="sheet">
+  <div class="sec-head"><div class="sec-no">04</div>
+    <div><div class="sec-title">长夜收容所</div><div class="sec-en">Night Archive · 规则型文案</div></div>
+  </div>
+  <div class="rule"></div>
+
+  <p class="lead">你是一名夜班收容员。你需要收容的东西，都还有它们的故事。</p>
+
+  <p>要解决的问题：恐怖题材最容易靠形容词堆气氛（阴森、诡异、不寒而栗）。这一作反过来——<b>只写现象和守则，不写情绪</b>。读者照做的时候，自己会怕。</p>
+
+  <h3 style="font-size:15px;margin:12px 0 6px">档案体例：一句现象 + 两条守则</h3>
+  <div class="quote">
+    <div class="who">D-101 · 多出来的一双拖鞋</div>
+    <p>夜班巡到三楼时，在门口突然多出来的一双湿拖鞋，并且一定不会在下雨时出现。</p>
+    <p>· 放在门口，不要进屋。第二天再收走。</p>
+    <p>· 不要穿上它。</p>
+  </div>
+  <div class="quote">
+    <div class="who">C-017 · 0:47 的末班车</div>
+    <p>旧城环线 · 站牌下的水洼。0:47。站牌下有一双湿鞋印。</p>
+    <p>末班车没有来。鞋印也没有走。</p>
+  </div>
+  <div class="quote">
+    <div class="who">街头事件 · 自动售货机</div>
+    <p>巷口的自动售货机亮着，第七格里有饮用水。</p>
+    <p>陪他等了一会儿。绿灯没有亮，他先走了。</p>
+  </div>
+
+  <p class="small">守则是可执行的，不是氛围词。“放在门口，不要进屋”比“它充满恶意”有效，因为读者会自己在脑子里补上不照做的后果。这套体例后来也约束了数值：每件收容物的危险等级、编号、战力都必须和它的守则强度对得上（D→C→B→A→S）。</p>
+
+  <h3 style="font-size:15px;margin:16px 0 6px">系统文案也按这个体例写</h3>
+  <div class="quote">
+    <div class="who">玩法提示（三条，对应三种卡点）</div>
+    <p>四种资源只让抑制值稳定缺口，其余做平。</p>
+    <p>成长三条线：等级保每天有进步，觉醒当章节卡点钥匙，值班只给内容不给数值。</p>
+    <p>连续失守 3 次，敌方系数 -8%，并送一次免费训练。</p>
+  </div>
+  <p class="small">提示不解释设计意图，只告诉玩家“现在该做什么”；难度补偿写成具体数字，玩家才相信它不是安慰。</p>
+  <div class="pgnum">08</div>
+</section>
+
+<!-- 09 实机 -->
+<section class="sheet">
+  <div class="sec-head"><div class="sec-no">05</div>
+    <div><div class="sec-title">实机</div><div class="sec-en">Screens</div></div>
+  </div>
+  <div class="rule"></div>
+  <p class="small" style="margin-bottom:12px">浏览器实机截图，未做后期修饰。</p>
+  <div class="gallery">
+    <figure>
+      <img src="shots/seventh-witness.png" alt="第七个证人">
+      <figcaption><b>第七个证人</b> · 雨夜法庭，雨声本身是线索。</figcaption>
+    </figure>
+    <figure>
+      <img src="shots/before-closing.png" alt="打烊之前">
+      <figcaption><b>打烊之前</b> · 补货失败不卡剧情，只少挣一点。</figcaption>
+    </figure>
+    <figure>
+      <img src="shots/starbeat.png" alt="星芒节拍">
+      <figcaption><b>星芒节拍</b> · 四轨判定，谱面由鼓点起音生成。</figcaption>
+    </figure>
+    <figure>
+      <img src="shots/night-archive.png" alt="长夜收容所">
+      <figcaption><b>长夜收容所</b> · 未收容物件只见编号与危险等级。</figcaption>
+    </figure>
+  </div>
+  <div class="pgnum">09</div>
+</section>
+
+<!-- 10 方法 -->
+<section class="sheet">
+  <div class="sec-head"><div class="sec-no">06</div>
+    <div><div class="sec-title">我怎么写</div><div class="sec-en">Method</div></div>
+  </div>
+  <div class="rule"></div>
+
+  <h3 style="font-size:15px;margin:0 0 6px">一、先写规则，再写人</h3>
+  <p>动手写台词前，先把“这个人靠什么活着”写成一句话：陆驰靠时间，沈知微靠数字，周敬山靠端正。这句话决定他的动词和量词，也决定他永远不说什么。</p>
+
+  <h3 style="font-size:15px;margin:14px 0 6px">二、每三句给一个可用信息</h3>
+  <p>推理和悬疑里，抒情句是负债。我的做法是把气氛压进动作与数量：三十七步、八步打滑、0:47、四道亮光。数字让读者记住，也让玩家能验证。</p>
+
+  <h3 style="font-size:15px;margin:14px 0 6px">三、台词必须能被玩法验证</h3>
+  <p>如果一句台词说的是“他很在意时间”，那玩法里就得有一个跟时间有关的选择。写不进玩法的设定，我宁可删掉——它只会在设定集里发霉。</p>
+
+  <h3 style="font-size:15px;margin:14px 0 6px">四、可编辑化：让文案能改、能验、能导回</h3>
+  <p>四个游戏的全部显示文本（台词、按钮、结算评语、成就、标签碎片）都导出成同一份对照表：每条带编号、分段、角色、备注，以及它在游戏里的原文。改完直接写回成品，原文件自动备份。</p>
+  <p class="small">做这件事的理由很实际：文案在迭代里最怕“文档一套、游戏一套”。有了这张表，改一句话是分钟级的事，也不会出现某句改完在游戏里找不到的情况。四个作品现在合计 961 条、1.4 万字，全部可追溯。</p>
+  <div class="pgnum">10</div>
+</section>
+
+<!-- 10 结尾 -->
+<section class="sheet">
+  <div class="sec-head"><div class="sec-no">07</div>
+    <div><div class="sec-title">数据与试玩</div><div class="sec-en">Numbers & Playable</div></div>
+  </div>
+  <div class="rule"></div>
+
+  <div class="stat">
+    <div><b>961</b><span>文案条目</span></div>
+    <div><b>14,041</b><span>汉字</span></div>
+    <div><b>4</b><span>可玩 Demo</span></div>
+    <div><b>11</b><span>结局</span></div>
+    <div><b>0</b><span>外部依赖</span></div>
+  </div>
+
+  <table>
+    <tr><th>作品</th><th>条目</th><th>汉字</th><th>结局 / 内容</th><th>一周目</th></tr>
+    <tr><td>第七个证人</td><td class="n">211</td><td class="n">5,804</td><td>4 结局 · 6 线索</td><td class="n">10 分钟</td></tr>
+    <tr><td>打烊之前</td><td class="n">342</td><td class="n">4,619</td><td>7 结局 · 7 夜</td><td class="n">25 分钟</td></tr>
+    <tr><td>长夜收容所</td><td class="n">291</td><td class="n">2,731</td><td>10 收容物 · 15 关</td><td class="n">15 分钟</td></tr>
+    <tr><td>星芒节拍</td><td class="n">117</td><td class="n">887</td><td>3 曲目 · 4 成就</td><td class="n">10 分钟</td></tr>
+  </table>
+
+  <h3 style="font-size:15px;margin:18px 0 6px">试玩</h3>
+  <p>四款都是原生 JavaScript + Canvas + Web Audio，无框架、无构建、单文件离线。打开 GitHub Pages 首页即可进入，也可以把单个 HTML 下载下来双击运行。</p>
+  <table>
+    <tr><th>入口</th><th>说明</th></tr>
+    <tr><td>首页</td><td>四张卡片，含实机截图与一句话介绍</td></tr>
+    <tr><td><b>starbeat/</b></td><td>键盘 D F J K / 手机四轨点按；建议戴耳机</td></tr>
+    <tr><td><b>night-archive/</b></td><td>竖屏放置，桌面端居中；可挂机</td></tr>
+    <tr><td><b>seventh-witness/</b></td><td>建议戴耳机，雨声与录音是线索</td></tr>
+    <tr><td><b>before-closing/</b></td><td>竖屏；第七夜结算前请勿刷新</td></tr>
+  </table>
+
+  <p class="small" style="margin-top:20px">说明：四个 Demo 为个人项目，参考曲与曲绘版权归原作者，仅作非商业展示。</p>
+  <div class="pgnum">11</div>
+</section>
+
+</body>
+</html>
