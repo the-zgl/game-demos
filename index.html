@@ -2,8 +2,9 @@
 <html lang="zh-CN">
 <head>
 <meta charset="utf-8">
+<link rel="icon" href="data:,">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>四款网页小游戏 · Demo</title>
+<title>六款可玩小游戏 · Demo 总览</title>
 <style>
   :root{
     --bg:#0e1014; --card:#161a21; --line:#242a34; --ink:#e8e6e1; --dim:#8b8f99; --accent:#c9a05a;
@@ -14,9 +15,9 @@
     font-family:"PingFang SC","Microsoft YaHei",-apple-system,"Segoe UI",sans-serif;
     line-height:1.75;-webkit-font-smoothing:antialiased;
   }
-  .wrap{max-width:980px;margin:0 auto;padding:72px 24px 64px}
+  .wrap{max-width:1060px;margin:0 auto;padding:72px 24px 64px}
   header{display:flex;align-items:flex-end;justify-content:space-between;gap:24px;flex-wrap:wrap;
-    border-bottom:1px solid var(--line);padding-bottom:24px;margin-bottom:36px}
+    border-bottom:1px solid var(--line);padding-bottom:24px;margin-bottom:28px}
   h1{margin:0;font-size:28px;letter-spacing:2px;font-weight:600}
   .sub{color:var(--dim);font-size:13px;letter-spacing:1px}
   .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:22px}
@@ -27,21 +28,27 @@
   }
   .card:hover{transform:translateY(-3px);border-color:#3a4351}
   .shot{aspect-ratio:16/10;background:#0a0c10 center/cover no-repeat;border-bottom:1px solid var(--line)}
-  .body{padding:16px 18px 20px}
+  .body{padding:16px 18px 20px;display:flex;flex-direction:column;flex:1}
   .name{font-size:17px;letter-spacing:1px;margin:0 0 2px}
   .en{font-size:11px;color:var(--dim);letter-spacing:2px;text-transform:uppercase}
-  .desc{font-size:13.5px;color:#b9bcc4;margin:10px 0 14px}
+  .desc{font-size:13.5px;color:#b9bcc4;margin:10px 0 12px;flex:1}
+  .meta{font-size:12px;color:var(--dim);margin:0 0 12px}
+  .meta b{color:#cfd3da;font-weight:500}
   .tags{display:flex;gap:8px;flex-wrap:wrap}
   .tag{font-size:11px;color:var(--accent);border:1px solid rgba(201,160,90,.35);
     border-radius:999px;padding:2px 10px;letter-spacing:.5px}
   .portnav{display:flex;align-items:center;gap:10px;flex-wrap:wrap;
     border:1px solid var(--line);border-radius:12px;background:var(--card);
-    padding:14px 18px;margin:-8px 0 28px;font-size:13.5px;color:#b9bcc4}
+    padding:14px 18px;margin:0 0 28px;font-size:13.5px;color:#b9bcc4}
   .portnav b{color:var(--ink);font-weight:600;letter-spacing:1px;margin-right:6px}
   .portnav a{color:var(--accent);text-decoration:none;border-bottom:1px solid rgba(201,160,90,.4)}
   .portnav a:hover{border-bottom-color:var(--accent)}
-  footer{margin-top:56px;border-top:1px solid var(--line);padding-top:22px;
+  .note{margin:34px 0 0;padding:16px 18px;border:1px solid var(--line);border-radius:12px;background:#12151b;
+    font-size:12.5px;color:#9aa0ab;line-height:1.9}
+  .note b{color:#cfd3da;font-weight:600}
+  footer{margin-top:40px;border-top:1px solid var(--line);padding-top:22px;
     color:var(--dim);font-size:12.5px;display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+  footer a{color:var(--accent);text-decoration:none}
   @media (max-width:520px){ .wrap{padding:44px 18px 48px} h1{font-size:22px} }
 </style>
 </head>
@@ -49,14 +56,14 @@
 <div class="wrap">
   <header>
     <div>
-      <h1>四款网页小游戏</h1>
-      <div class="sub">原生 JavaScript · Canvas · Web Audio · 无框架 · 单文件离线可玩</div>
+      <h1>六款可玩小游戏</h1>
+      <div class="sub">原生 JavaScript · Canvas / WebGL · Web Audio · 无框架 · 单文件离线可玩</div>
     </div>
     <div class="sub">2026.12</div>
   </header>
 
   <div class="portnav">
-    <b>叙事文档</b>四款游戏的设定、文本节选与结局结构，11 页
+    <b>文案作品集</b>四款叙事向游戏的设定、文本节选与结局结构，11 页
     <a href="portfolio.html">网页版</a>
   </div>
 
@@ -66,8 +73,9 @@
       <div class="body">
         <h2 class="name">星芒节拍</h2>
         <div class="en">Starbeat</div>
-        <p class="desc">四轨下落式节奏游戏。三条轨道对应三位角色，谱面按音频鼓点起音生成，判定偏移随设备实测校准。</p>
-        <div class="tags"><span class="tag">节奏</span><span class="tag">3 曲目</span><span class="tag">键盘 / 触屏</span></div>
+        <p class="desc">四轨下落式节奏游戏。三位角色分守四条轨道，音符沿星轨落下，在判定线处打中；走音会积累灰雾，雾满即中断。</p>
+        <p class="meta"><b>操作</b> D F J K / 触屏四轨 · <b>单曲</b> 2:43 – 4:07</p>
+        <div class="tags"><span class="tag">节奏</span><span class="tag">3 首原创曲</span><span class="tag">键盘 / 触屏</span></div>
       </div>
     </a>
 
@@ -77,7 +85,8 @@
         <h2 class="name">长夜收容所</h2>
         <div class="en">Night Archive</div>
         <p class="desc">放置 + 收容题材。派小队夜巡压制异常，收班收益做训练与觉醒，用徽章申请收容更高危险等级的物件。</p>
-        <div class="tags"><span class="tag">放置</span><span class="tag">10 个收容物</span><span class="tag">竖屏</span></div>
+        <p class="meta"><b>操作</b> 点按 · <b>内容</b> 10 个收容物 · 15 关</p>
+        <div class="tags"><span class="tag">放置</span><span class="tag">编队推演</span><span class="tag">竖屏</span></div>
       </div>
     </a>
 
@@ -86,8 +95,9 @@
       <div class="body">
         <h2 class="name">第七个证人</h2>
         <div class="en">The Seventh Witness</div>
-        <p class="desc">雨夜法庭推理。六个人都指认了他，第七个人说那天晚上他根本不在场。三条线索链、四个结局，一周目约十分钟。</p>
-        <div class="tags"><span class="tag">推理</span><span class="tag">多结局</span><span class="tag">5,800 字 · 4 结局</span></div>
+        <p class="desc">雨夜法庭推理。六个人都指认了他，第七个人说那天晚上他根本不在场。三章调查、四问质证、四个结局。</p>
+        <p class="meta"><b>操作</b> 点击 / 空格推进 · <b>结局</b> 4 个</p>
+        <div class="tags"><span class="tag">推理</span><span class="tag">多结局</span><span class="tag">建议戴耳机</span></div>
       </div>
     </a>
 
@@ -96,15 +106,44 @@
       <div class="body">
         <h2 class="name">打烊之前</h2>
         <div class="en">Before Closing</div>
-        <p class="desc">巷口便利店的七个夜班。每夜一个常客、一次三选一，补货是三消；第七夜打烊时按交情分出七种结局。</p>
-        <div class="tags"><span class="tag">叙事</span><span class="tag">三消</span><span class="tag">7 结局</span></div>
+        <p class="desc">巷口便利店的七个夜班。每夜一位常客、一次三选一，补货是 6×6 三消；第七夜打烊时按交情分出七种结局。</p>
+        <p class="meta"><b>操作</b> 点按 / 交换消除 · <b>结局</b> 7 个</p>
+        <div class="tags"><span class="tag">叙事</span><span class="tag">三消</span><span class="tag">竖屏</span></div>
+      </div>
+    </a>
+
+    <a class="card" href="rift-vigil/index.html">
+      <div class="shot" style="background-image:url(shots/rift-vigil.png)"></div>
+      <div class="body">
+        <h2 class="name">裂隙回响 · 最后的守望者</h2>
+        <div class="en">Rift Vigil</div>
+        <p class="desc">斜俯视动作 RPG。在余烬灯港接委托、备装备，出征两片战区清敌、寻回家书，迎战 Boss「弥刻」。</p>
+        <p class="meta"><b>操作</b> WASD + J / Q E R / 空格闪避 · <b>需要</b> WebGL</p>
+        <div class="tags"><span class="tag">动作 RPG</span><span class="tag">Three.js</span><span class="tag">键鼠</span></div>
+      </div>
+    </a>
+
+    <a class="card" href="tideline/index.html">
+      <div class="shot" style="background-image:url(shots/tideline.png)"></div>
+      <div class="body">
+        <h2 class="name">潮线之外 · 风暴线</h2>
+        <div class="en">Tideline</div>
+        <p class="desc">3D 体素限时探索。台风登陆前八分钟，在旧港区完成五段任务链：报到、接通中继、回收记录、回应求救灯、抵达引航台。</p>
+        <p class="meta"><b>操作</b> WASD / E 交互 / Q 不回应 · <b>需要</b> WebGL</p>
+        <div class="tags"><span class="tag">3D 探索</span><span class="tag">限时</span><span class="tag">键盘 / 触屏</span></div>
       </div>
     </a>
   </div>
 
+  <div class="note">
+    <b>怎么玩：</b>六款都是单文件 HTML，点卡片进入即可；也可以直接双击对应目录下的 <code>index.html</code>，不需要服务器、不需要联网、不需要安装任何组件。《裂隙回响》与《潮线之外》需要浏览器支持 WebGL。<br>
+    <b>素材说明：</b>公开版的立绘、头像、曲绘与场景为脚本绘制的原创矢量图，曲目与 BGM 为程序合成的原创音频，不含第三方参考曲或原画；第三方软件仅 Three.js（MIT，见 <code>LICENSES/</code>）。<br>
+    <b>更多：</b>玩法说明、操作、测试状态与已知限制见 <a href="README.md" style="color:var(--accent)">README.md</a> 与 <code>docs/</code>。
+  </div>
+
   <footer>
-    <span>全部为原生 JavaScript / Canvas / Web Audio 实现，无第三方框架与构建步骤，可离线运行。</span>
-    <span>参考曲与曲绘版权归原作者，仅作非商业展示。</span>
+    <span>全部为原生 JavaScript / Canvas / WebGL / Web Audio 实现，无第三方框架与构建步骤，可离线运行。</span>
+    <span>© 2026 希太郎 · 公开展示用途</span>
   </footer>
 </div>
 </body>
