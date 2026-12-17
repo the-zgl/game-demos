@@ -1,12 +1,21 @@
 # 版本记录
 
+## 2026-12-17 · 移除个人署名
+
+按作者要求不再公开个人笔名，改为不署名 / GitHub 用户名：
+
+- `starbeat/index.html`：标题署名行去掉个人名字，只保留「个人原型 R5」与素材权利说明（SHA-256 `ccf25e751af6d11ae21e14530a50002c851cd18a28fb2eebb3410465b67f1ed1`，11,335,018 字节）。
+- `index.html`：页脚「© 2026 个人笔名 · 公开展示用途」改为「© 2026 the-zgl · 公开展示用途」。
+- `docs/04`、`ASSET_MANIFEST.md`：原创素材作者列改为 `the-zgl`（GitHub 用户名）。
+- `SECURITY_AND_PRIVACY.md`、`CHANGELOG.md`：同步说明；隐私扫描新增个人笔名关键词检查。
+- 更早提交的 Git 历史仍保留旧笔名，按不重写历史原则未改动。
 ## 2026-12-17 · R5 音频与内容专项同步
 
 在还原版（上一提交）基础上，同步 R5 专项修复：四款网页游戏按 R5 修改稿更新，未改动其素材与文案主体；新增两首程序化原创循环 BGM。
 
 **更新**
 
-- `starbeat/index.html`：取消固定 40 ms 延迟补偿兜底，改为优先读取 `outputLatency`，其次 `baseLatency`；存档键改为 `starbeat_meta_xtl_r5_sync`（首次启动从 `starbeat_meta_xtl_r4` 迁移成就 / 最佳成绩 / 通关 / 声音设置，不继承旧个人偏移）；新增 `window.__STARBEAT_R5__` 测试入口；标题署名行为「希太郎 · 个人原型 R5」（R5 修改稿带入的真实姓名已替换为公开笔名，其余文字保持 R5 稿）。
+- `starbeat/index.html`：取消固定 40 ms 延迟补偿兜底，改为优先读取 `outputLatency`，其次 `baseLatency`；存档键改为 `starbeat_meta_xtl_r5_sync`（首次启动从 `starbeat_meta_xtl_r4` 迁移成就 / 最佳成绩 / 通关 / 声音设置，不继承旧个人偏移）；新增 `window.__STARBEAT_R5__` 测试入口；标题署名行为「个人原型 R5」（R5 修改稿带入的署名已移除、改为不署名；其余文字保持 R5 稿）。
 - `night-archive/index.html`：夜巡恢复使用内嵌 `patrol` 音频文件，`patrol` 独立音量 `0.86`、`lobby 0.95`、`ending 0.90`；程序化回退总线增益同步提高；新增 `window.__NIGHT_R5__` 状态镜像。
 - `tideline/index.html`：新增 32 秒程序化原创循环 BGM（WAV 内联，音量 `0.30`，`window.__R5_BGM__` 只读状态）；文档口径按实机修正为「低多边形 3D 港区任务 + 生存收集」混合版。
 - `rift-vigil/index.html`：新增 40 秒程序化原创循环 BGM（WAV 内联，基础音量 `0.32`，标题页自动压低，`window.__R5_BGM__` 只读状态）。
@@ -23,7 +32,7 @@
 
 | 游戏 | 字节 | SHA-256 |
 | --- | ---: | --- |
-| starbeat | 11,335,031 | `8f383388115a4174dc308aae417d9020d461dddd9078b6e64c6adbb3184e444f` |
+| starbeat | 11,335,018 | `ccf25e751af6d11ae21e14530a50002c851cd18a28fb2eebb3410465b67f1ed1` |
 | night-archive | 1,476,370 | `880c91a5d2dfc07c6055c2bda4663e7866b07ffce627fa366c89cfc99c69c7d8` |
 | seventh-witness | 2,190,050 | `3cac1143ad3ade777da7c50cc1362a3f78a59d561f3ca82d69ad01b6fbdb0147` |
 | before-closing | 1,177,340 | `1105b523c598f3da02c84f92fb6ed5579d5432a94cf127747f5badd64d4564e8` |

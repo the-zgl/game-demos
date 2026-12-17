@@ -8,7 +8,7 @@
 
 | 游戏 | 入口文件 | 字节 | SHA-256 |
 | --- | --- | ---: | --- |
-| 星芒节拍 | `starbeat/index.html` | 11,335,031 | `8f383388115a4174dc308aae417d9020d461dddd9078b6e64c6adbb3184e444f` |
+| 星芒节拍 | `starbeat/index.html` | 11,335,018 | `ccf25e751af6d11ae21e14530a50002c851cd18a28fb2eebb3410465b67f1ed1` |
 | 长夜收容所 | `night-archive/index.html` | 1,476,370 | `880c91a5d2dfc07c6055c2bda4663e7866b07ffce627fa366c89cfc99c69c7d8` |
 | 第七个证人 | `seventh-witness/index.html` | 2,190,050 | `3cac1143ad3ade777da7c50cc1362a3f78a59d561f3ca82d69ad01b6fbdb0147` |
 | 打烊之前 | `before-closing/index.html` | 1,177,340 | `1105b523c598f3da02c84f92fb6ed5579d5432a94cf127747f5badd64d4564e8` |
@@ -78,7 +78,7 @@
 | --- | --- | --- | ---: | --- | --- | --- | --- | --- |
 | `assets/audio/rift_vigil_last_watcher_loop.wav` | 裂隙回响 40 秒循环 BGM | WAV（22.05 kHz / 16-bit，音量 0.32，标题页压低） | 1,764,044 | `cda7d5d06dbb7a9d6a88dc6659828f86cb3e8531fcff35654d51f4b0c6da1ace` | `rift-vigil/index.html`（`data:audio/wav`） | 程序化原创（`assets/audio/generate_original_bgm.py`） | 原创 | 是 |
 | `assets/audio/tideline_fox_lantern_loop.wav` | 潮线之外 32 秒循环 BGM | WAV（22.05 kHz / 16-bit，音量 0.30） | 1,411,244 | `4e90f671c9b007a303808a1a4e31cf506c9670f289dbc925086f1520d5c9d361` | `tideline/index.html`（`data:audio/wav`） | 程序化原创（`assets/audio/generate_original_bgm.py`） | 原创 | 是 |
-| `assets/audio/generate_original_bgm.py` | 上述两首 BGM 的合成脚本（仅用 NumPy 与标准库 `wave`，随机种子固定） | Python | 5,406 | `7de76ea54b215a37e5f82dc90afdebc8f29b4993dda85d3f4f9c5f24aef4e690` | — | 希太郎 | 原创 | 是 |
+| `assets/audio/generate_original_bgm.py` | 上述两首 BGM 的合成脚本（仅用 NumPy 与标准库 `wave`，随机种子固定） | Python | 5,406 | `7de76ea54b215a37e5f82dc90afdebc8f29b4993dda85d3f4f9c5f24aef4e690` | — | the-zgl | 原创 | 是 |
 
 ### 裂隙回响 `rift-vigil/index.html`
 
