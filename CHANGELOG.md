@@ -1,5 +1,27 @@
 # 版本记录
 
+## 2026-12-17 · 还原四款网页游戏为制作期候选版
+
+2026-12-15 的提交里，在未得到作者确认的情况下，以「版权未确认」为由替换了四款网页游戏的素材（《星芒节拍》的参考曲 / 曲绘 / 立绘 / 内嵌 BGM，《长夜收容所》的徽记与 BGM，《第七个证人》的头像与 BGM，《打烊之前》的背景与头像）。作者确认制作期素材（含 P丸様。的三首参考曲）真实可用后，本次提交把它们全部还原回制作期候选版；文本未改动，仍为制作期交付的文案同步候选版。
+
+**还原**
+
+- `starbeat/index.html`：制作期文案同步候选版（SHA-256 `d38c1acc6d9c90efbae93aab0aa38c6be2a7434ea24d9f0ac7f5e7f12c50e4f5`，11,333,152 字节）。曲目回到《MOTTAI》《地球大爆炸》《少女是心理变态》（P丸様。），曲绘 3 张、立绘 3 张与菜单 / 结算 BGM 2 段恢复；存档键回到 `starbeat_meta_xtl_r4`；标题页署名行回到制作期版本。
+- `night-archive/index.html`：制作期候选版（1,476,071 字节）。收容徽记（SVG）与内嵌 BGM 3 段（大厅 / 夜巡 / 结局）恢复；存档键回到 `night_save_xtl_r4`。
+- `seventh-witness/index.html`：制作期候选版（2,190,050 字节）。4 张角色头像（PNG）与内嵌 BGM 4 段（雨夜 / 紧张 / 结局 / 法庭）恢复；存档键回到 `witness_meta_xtl_r4`。
+- `before-closing/index.html`：制作期候选版（1,177,340 字节）。背景 1 张（JPEG）、常客头像 5 张（PNG）、小图标 3 个（SVG）恢复；存档键回到 `dayang_save_xtl_r4` / `dayang_archive_xtl_r4`。
+- 四款游戏嵌入消息类型回到制作期自带的 `dsh-wall-escape`；`night-archive/README.md`、`seventh-witness/README.md`、`before-closing/README.md` 回到 2026-12-08 版。
+- `shots/starbeat.png`、`shots/night-archive.png`、`shots/seventh-witness.png`、`shots/before-closing.png`：换回对应还原版的实机截图。
+- `README.md`、`index.html`、`portfolio.html`、`docs/01`–`05`、`ASSET_MANIFEST.md`、`SECURITY_AND_PRIVACY.md`、`starbeat/README.md`：曲名、素材说明、存档键、测试记录同步为还原版口径。
+
+**不再使用**
+
+- 2026-12-15 提交中替换用的素材：三首脚本合成曲目（《星轨初灯》《悬空剧场》《灰雾散场》）与 6 张矢量替代图（星芒节拍）；收容徽记替代图（长夜收容所）；4 张矢量头像（第七个证人）；1 张背景 + 5 张头像 + 3 个小图标的矢量替代图（打烊之前）。
+
+**未变**
+
+- 《裂隙回响》《潮线之外》内容不变（《潮线之外》仍保留公开版对嵌入消息名与成绩存档键的中性化命名）。
+
 ## 2026-12-15 · 六款游戏公开发布版
 
 把仓库从四款网页游戏扩展为六款，并对全部公开文件做了素材与隐私的公开前处理。
