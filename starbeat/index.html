@@ -244,9 +244,27 @@
   /* ============================================================
    * STATE
    * ============================================================ */
-  var META_KEY = 'starbeat_meta_xtl_r4';
+  var META_KEY = 'starbeat_meta_xtl_r5_sync';
+  var LEGACY_META_KEY = 'starbeat_meta_xtl_r4';
   var META = { achievements: {}, best: {}, cleared: {}, sound: true, offset: null };
-  function loadMeta() { try { var p = JSON.parse(localStorage.getItem(META_KEY) || 'null'); if (p) { META.achievements = p.achievements || {}; META.best = p.best || {}; META.cleared = p.cleared || {}; META.sound = p.sound !== false; if (typeof p.offset === 'number' && isFinite(p.offset)) META.offset = p.offset; } } catch (e) {} }
+  function loadMeta() {
+    try {
+      var p = JSON.parse(localStorage.getItem(META_KEY) || 'null');
+      // R5：旧键中的个人偏移可能是为错误替换音源标定的；成绩/成就保留，偏移不自动继承。
+      if (!p) {
+        var old = JSON.parse(localStorage.getItem(LEGACY_META_KEY) || 'null');
+        if (old && typeof old === 'object') {
+          p = old;
+          p.offset = null;
+          p.offsetResetFrom = LEGACY_META_KEY;
+        }
+      }
+      if (p) {
+        META.achievements = p.achievements || {}; META.best = p.best || {}; META.cleared = p.cleared || {}; META.sound = p.sound !== false;
+        if (typeof p.offset === 'number' && isFinite(p.offset)) META.offset = p.offset;
+      }
+    } catch (e) {}
+  }
   function saveMeta() { try { localStorage.setItem(META_KEY, JSON.stringify(META)); } catch (e) {} }
   loadMeta();
 
@@ -256,13 +274,12 @@
    *
    * 总偏移 = L_hw(硬件实测) + U_user(个人滑块) + D_frame(按键取样偏差，已用实时时钟修正=0)
    * 三者语义正交，同一来源绝不相加两次：
-   *   - L_hw：clamp(outputLatency*1000, 0, 250)，须在 source.start() 之后读；
-   *           读不到时退回 game.json rules.judgeOffset 作为保守兜底（不是默认值）。
+   *   - L_hw：优先 clamp(outputLatency*1000, 0, 250)；outputLatency 不可用时参考 baseLatency；
+   *           两者都不可报告时为 0，不把某一台机器的经验值伪装成通用硬件延迟。
    *   - U_user：滑块，默认 0，玩家自己收尾（换设备/个人习惯）。
-   * 直接拿 judgeOffset 当默认会过冲（有线设备真实 ~40ms，会变成视觉比听觉晚 80ms），
-   * 所以它只当兜底用。
+   * 旧 game.json judgeOffset 不参与计算；蓝牙/电视/外接声卡仍应由玩家滑块校准。
    * ------------------------------------------------------------------------- */
-  var LAT_FALLBACK_MS = 40;
+  var LAT_FALLBACK_MS = 0;
   // game.json 的 judgeOffset 按 SB-AUD-01 §2.5 / P1-A 降级：不再参与默认计算
   // （有线设备真实 L_hw 约 20–60ms，默认加 120 会让视觉比听觉晚约 80ms，比不补偿更糟）。
   // 字段仍被读取，仅用于设置页标注"旧标定值已降级"，保留可追溯性。
@@ -271,18 +288,17 @@
     return (typeof j === 'number' && isFinite(j)) ? j : null;
   })();
   function measureLatency(c) {
-    var raw = ((c && c.outputLatency) || 0) * 1000;
-    if (!isFinite(raw) || raw <= 0) {
-      return { ms: LAT_FALLBACK_MS, src: '兜底 ' + LAT_FALLBACK_MS + 'ms（outputLatency 未报告）', est: true };
+    function clampMs(v) { return Math.max(0, Math.min(250, Math.round(v * 1000))); }
+    var raw = (c && c.outputLatency) || 0;
+    if (isFinite(raw) && raw > 0.004) {
+      return { ms: clampMs(raw), src: 'outputLatency 实测', est: false };
     }
-    // clamp 0–250：个别驱动会报出荒谬值（虚拟声卡/蓝牙偶发 >1s）。
-    var ms = Math.max(0, Math.min(250, Math.round(raw)));
-    // <5ms 视为不可信：headless/虚拟驱动的软件缓冲推算值，真机有线也罕有 <10ms。
-    // 当成 0 补偿会让判定中心和画面一起偏早，不如退回保守兜底。
-    if (ms < 5) {
-      return { ms: LAT_FALLBACK_MS, src: '兜底 ' + LAT_FALLBACK_MS + 'ms（实测 ' + ms + 'ms 不可信）', est: true };
+    // baseLatency 是音频图处理缓冲；部分 Windows 浏览器不报告 outputLatency，但会报告它。
+    var base = (c && c.baseLatency) || 0;
+    if (isFinite(base) && base > 0.004) {
+      return { ms: clampMs(base), src: 'baseLatency 估算', est: true };
     }
-    return { ms: ms, src: 'outputLatency 实测', est: false };
+    return { ms: LAT_FALLBACK_MS, src: '未报告输出延迟，按 0ms 起步；可用个人偏移校准', est: true };
   }
 
   var ACH = [
@@ -933,7 +949,7 @@ function showTitle() {
     '<div class="t-btns"><button class="neon-btn primary" id="btnStart">开始夜演</button>' +
       '<button class="neon-btn" id="btnAch">成就</button></div>' +
 '<button class="neon-btn sm" id="btnEcho" style="margin-top:10px">原创排练 · 听两拍，回两拍</button><div class="t-meta" id="tMeta"></div>' +
-'<div class="t-credit">希太郎 · 本地审阅版 r4<br>参考曲及曲绘归原权利人，授权待核</div>' +
+'<div class="t-credit">希太郎 · 个人原型 R5<br>参考曲及曲绘归原权利人，授权说明见仓库文档</div>' +
     '<button class="neon-btn sm ghost t-sound" id="btnSound">音效：' + (META.sound ? '开' : '关') + '</button>' +
     '</div>';
   var got = Object.keys(META.achievements).length;
@@ -1052,8 +1068,8 @@ function offsetInfoHTML() {
   return '<div style="font-family:var(--mono);font-size:8px;line-height:1.85;color:var(--muted);margin-top:5px">' +
     '硬件延迟 <b style="color:var(--ink2);font-weight:400">' + fmtOffset(lat.ms) + '</b>' +
     ' <span style="color:rgba(201,188,232,.55)">· ' + esc(lat.src) + (lat.est ? '，开唱后自动实测' : '') + '</span><br>' +
-    '兜底 <b style="color:var(--ink2);font-weight:400">' + fmtOffset(LAT_FALLBACK_MS) + '</b>' +
-    ' <span style="color:rgba(201,188,232,.55)">· 读不到 outputLatency 时使用</span><br>' +
+    '无报告时起步 <b style="color:var(--ink2);font-weight:400">' + fmtOffset(LAT_FALLBACK_MS) + '</b>' +
+    ' <span style="color:rgba(201,188,232,.55)">· 不预设固定硬件延迟，可用下方滑块校准</span><br>' +
     '个人 <b style="color:var(--ink2);font-weight:400">' + fmtOffset(S.offset) + '</b>' +
     ' <span style="color:rgba(201,188,232,.55)">· 滑块只调这部分</span><br>' +
     '<b style="color:var(--cyan);font-weight:400">最终生效 ' + fmtOffset(lat.ms + S.offset) + '</b>' +
@@ -1142,7 +1158,7 @@ function initAudio() {
   } catch (e) { audio.ctx = null; }
 }
 // 偏移合成（SB-AUD-01 §2.5）：总偏移 = L_hw(实测) + U_user(滑块) + D_frame(已修正=0)
-// 三者语义正交，同一来源绝不相加两次；L_hw 读不到时才退回 game.json 的保守兜底值。
+// 三者语义正交，同一来源绝不相加两次；L_hw 读不到时按 0ms 起步并交给用户滑块校准。
 function ensureOffsetBase() {
   var lat = measureLatency(audio.ctx);
   S.latMs = lat.ms;
@@ -2400,6 +2416,33 @@ void  function (judge, n) {
     out.push(SFX.voices);
   }
   return { before: before, after: SFX.voices, peak: SFX.peak, maxVoices: SFX.maxVoices, step: out };
+};
+
+// R5 音频同步验收钩子：只读状态 + 与真实按键相同的判定入口。
+setInterval(function () {
+  try { document.documentElement.dataset.r5Star = JSON.stringify(window.__STARBEAT_R5__.state()); } catch (e) {}
+}, 500);
+window.__STARBEAT_R5__ = {
+  now: function () { return nowT(); },
+  press: function (lane) { pressLane(lane); },
+  release: function (lane) { releaseLane(lane); },
+  pause: function () { pauseBeat(); },
+  play: function (id) { S.songId = id || 'A'; startSong(SONGS[S.songId]); },
+  resume: function () { var b = Array.prototype.find.call(document.querySelectorAll('button'), function (x) { return x.textContent.indexOf('继续演奏') >= 0; }); if (b) b.click(); },
+  restart: function () { startPlayback(S.song, S.buffer, S.notes); },
+  state: function () {
+    return {
+      screen: S.screen, running: S.running, song: S.song && S.song.id, chartKey: S.chartKey,
+      t: S.t, startAt: S.startAt, startPerf: S.startPerf, resumeMark: S.resumeMark,
+      duration: S.duration, endTime: S.endTime,
+      counts: { total: S.notes.length, perfect: S.perfect, good: S.good, miss: S.miss },
+      offset: { hw: S.latMs, user: S.offset, total: S.latMs + S.offset, src: S.latSrc, locked: S.latLocked },
+      hitLog: (S.hitLog || []).slice(-80),
+      next: (S.notes || []).filter(function (n) { return !n.hit && !n.miss; }).slice(0, 12).map(function (n) {
+        return { raw: n.time, eff: eff(n), lane: n.lane, type: n.type, dur: n.dur || 0 };
+      })
+    };
+  }
 };
 
 showTitle();
